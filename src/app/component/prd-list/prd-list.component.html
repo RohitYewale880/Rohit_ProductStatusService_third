@@ -1,0 +1,24 @@
+<div class="row" *ngIf="prodata.length > 0; else nodata">
+    <div class="col-md-10 offset-1 mt-4" *ngFor="let pro of prodata; trackBy : trafun">
+        <mat-card>
+            <mat-card-title>
+                <h2 class="text-primary">{{pro.pName}}</h2>
+            </mat-card-title>
+            <mat-card-content>
+                <p>{{pro.Pdetail}}</p>
+                <br>
+                <p><strong>The Product {{pro.pStatus}}</strong></p>
+            </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between p-3">
+                <button (click)="onstatuschange(pro.pId, status.Inprogress)" mat-raised-button color="primary">Inprogress</button>
+                <button (click)="onstatuschange(pro.pId, status.Dispatch)" mat-raised-button color="accent">Dispatch</button>
+                <button (click)="onstatuschange(pro.pId, status.Delivered)" mat-raised-button color="warn">Delivered</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+<ng-template #nodata>
+    <p class="alert alert-info">
+        No data is added yet!!!
+    </p>
+</ng-template>
